@@ -6,6 +6,7 @@ using System.IO;
 using System.IO.Compression;
 using Assets.Scripts.Curves;
 using Assets.Scripts.Events;
+using Assets.Scripts.UI;
 using JetBrains.Annotations;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -27,6 +28,8 @@ namespace Assets.Scripts
         [SerializeField] public TextMeshProUGUI ProgressText;
         [SerializeField] public Slider ProgressSlider;
         [SerializeField] public GameObject LoadingOverlay;
+
+        [SerializeField] public BattleLoadingOverlay LoadingOverlay2;
 
         [SerializeField] public GameObject SpaceBattleshipPrefab;
         [SerializeField] public GameObject SpaceHulkPrefab;
@@ -60,6 +63,7 @@ namespace Assets.Scripts
             }
             ReplayClock.Instance.TimeScale = 1;
             LoadingOverlay.SetActive(false);
+            LoadingOverlay2.Hide();
             yield break;
         }
 
@@ -69,28 +73,34 @@ namespace Assets.Scripts
             {
                 Debug.Log("Sending UnityWebRequest");
                 ProgressText.text = "Downloading";
+                LoadingOverlay2.SetText("Downloading", false);
                 using var www = UnityWebRequest.Get(UrlToLoad);
                 www.SendWebRequest();
 
                 Debug.Log("Waiting for download completion");
                 ProgressSlider.value = 0;
+                LoadingOverlay2.SetProgress(0);
                 while (www.result == UnityWebRequest.Result.InProgress)
                 {
                     ProgressSlider.value = www.downloadProgress;
+                    LoadingOverlay2.SetProgress(www.downloadProgress);
                     Debug.Log($"Download progress: {www.downloadProgress}");
                     yield return null;
                 }
                 ProgressSlider.value = 1;
+                LoadingOverlay2.SetProgress(1);
 
                 switch (www.result)
                 {
                     default:
                         ProgressText.text = "Download Failed!";
+                        LoadingOverlay2.SetText("Download Failed!", true);
                         Debug.LogError($"Download Failed!\n{www.result}");
                         throw new ArgumentOutOfRangeException();
 
                     case UnityWebRequest.Result.InProgress:
                         ProgressText.text = "Download Failed!";
+                        LoadingOverlay2.SetText("Download Failed!", true);
                         Debug.LogError($"Download Failed!\nWebRequest was in progress after completing");
                         throw new InvalidOperationException("WebRequest was in progress after completing");
 
@@ -98,6 +108,7 @@ namespace Assets.Scripts
                     case UnityWebRequest.Result.ProtocolError:
                     case UnityWebRequest.Result.ConnectionError:
                         ProgressText.text = $"Download Failed! ({www.error})";
+                        LoadingOverlay2.SetText("Download Failed!", true);
                         Debug.LogError($"Download Failed!\n{www.error}");
                         break;
 
@@ -109,6 +120,7 @@ namespace Assets.Scripts
                 }
             }
             LoadingOverlay.SetActive(false);
+            LoadingOverlay2.Hide();
             ReplayClock.Instance.TimeScale = 1;
         }
 
@@ -117,11 +129,13 @@ namespace Assets.Scripts
             try
             {
                 ProgressText.text = "Decompressing";
+                LoadingOverlay2.SetText("Decompressing", false);
                 using var zip = new DeflateStream(stream, CompressionMode.Decompress);
                 using var reader = new StreamReader(zip);
                 using var json = new JsonTextReader(reader);
 
                 ProgressText.text = "Parsing JSON";
+                LoadingOverlay2.SetText("Parsing", false);
                 var s = new Stopwatch();
                 s.Start();
                 var replayFile = (JObject)JToken.ReadFrom(json);
@@ -141,6 +155,7 @@ namespace Assets.Scripts
             var s = new Stopwatch();
 
             ProgressText.text = "Loading Entities";
+            LoadingOverlay2.SetText("Loading Entities", false);
             s.Start();
             var loadCount = 0;
             foreach (var entity in (JArray)replayFile["Entities"])
@@ -206,6 +221,7 @@ namespace Assets.Scripts
             Debug.Log($"Entity Creation Time: {s.Elapsed.TotalMilliseconds}ms for {loadCount} entities");
 
             ProgressText.text = "Loading Events";
+            LoadingOverlay2.SetText("Loading Events", false);
             s.Restart();
             if (replayFile.TryGetValue("Events", out var eventsToken))
             {
