@@ -78,8 +78,8 @@
     <Compile Include="Assets\Shapes\Scripts\Runtime\Components\Line.cs" />
     <Compile Include="Assets\Shapes\Scripts\Runtime\Immediate Mode\ShapesRenderFeature.cs" />
     <Compile Include="Assets\Shapes\Scripts\Runtime\Immediate Mode\ImCanvasContext.cs" />
-    <Compile Include="Assets\Shapes\Scripts\Runtime\Microtypes\PolylineJoins.cs" />
     <Compile Include="Assets\Shapes\Scripts\Runtime\Microtypes\PolylinePoint.cs" />
+    <Compile Include="Assets\Shapes\Scripts\Runtime\Microtypes\PolylineJoins.cs" />
     <Compile Include="Assets\Shapes\Scripts\Runtime\Interfaces\GeneratedInterfaceImplementations.cs" />
     <Compile Include="Assets\Shapes\Scripts\Runtime\Utils\UnityInfo.cs" />
     <Compile Include="Assets\Shapes\Scripts\Runtime\Utils\ShapesMeshPool.cs" />

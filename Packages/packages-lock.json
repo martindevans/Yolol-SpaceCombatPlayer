@@ -1,14 +1,5 @@
 {
   "dependencies": {
-    "com.unity.ai.navigation": {
-      "version": "2.0.17",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.modules.ai": "1.0.0"
-      },
-      "url": "https://packages.unity.com"
-    },
     "com.unity.burst": {
       "version": "2.0.0",
       "depth": 0,
@@ -40,12 +31,6 @@
     "com.unity.mathematics": {
       "version": "1.4.0",
       "depth": 1,
-      "source": "builtin",
-      "dependencies": {}
-    },
-    "com.unity.multiplayer.center": {
-      "version": "3.0.0",
-      "depth": 0,
       "source": "builtin",
       "dependencies": {}
     },
