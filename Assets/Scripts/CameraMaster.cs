@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -7,11 +7,11 @@ namespace Assets.Scripts
     public class CameraMaster
         : MonoBehaviour
     {
-        [SerializeField] public CinemachineVirtualCamera Main;
+        [SerializeField] public Unity.Cinemachine.CinemachineVirtualCamera Main;
 
-        private CinemachineVirtualCamera _activeSubcamera;
+        private Unity.Cinemachine.CinemachineVirtualCamera _activeSubcamera;
 
-        public void DisableSubcamera([NotNull] CinemachineVirtualCamera vcam)
+        public void DisableSubcamera([NotNull] Unity.Cinemachine.CinemachineVirtualCamera vcam)
         {
             vcam.enabled = false;
 
@@ -19,7 +19,7 @@ namespace Assets.Scripts
                 _activeSubcamera = null;
         }
 
-        public void ToggleSubcamera([NotNull] CinemachineVirtualCamera vcam)
+        public void ToggleSubcamera([NotNull] Unity.Cinemachine.CinemachineVirtualCamera vcam)
         {
             if (vcam.Equals(_activeSubcamera))
                 DisableSubcamera(vcam);
@@ -27,7 +27,7 @@ namespace Assets.Scripts
                 EnableSubcamera(vcam);
         }
 
-        public void EnableSubcamera([NotNull] CinemachineVirtualCamera vcam)
+        public void EnableSubcamera([NotNull] Unity.Cinemachine.CinemachineVirtualCamera vcam)
         {
             vcam.enabled = true;
 

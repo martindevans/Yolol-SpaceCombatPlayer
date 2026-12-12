@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using UnityEngine;
 
 namespace Assets.Scripts
@@ -6,11 +6,11 @@ namespace Assets.Scripts
     public class ImpulseTriggerOnEnable
         : MonoBehaviour
     {
-        private CinemachineImpulseSource _source;
+        private Unity.Cinemachine.CinemachineImpulseSource _source;
 
         private void Awake()
         {
-            _source = GetComponent<CinemachineImpulseSource>();
+            _source = GetComponent<Unity.Cinemachine.CinemachineImpulseSource>();
         }
 
         private void OnEnable()

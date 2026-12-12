@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using UnityEngine;
 
 namespace Assets.Scripts
@@ -6,17 +6,17 @@ namespace Assets.Scripts
     public class SwapVCamWhenGroupEmpty
         : MonoBehaviour
     {
-        private ICinemachineTargetGroup _group;
+        private Unity.Cinemachine.ICinemachineTargetGroup _group;
 
-        public CinemachineVirtualCamera Empty;
-        public CinemachineVirtualCamera NotEmpty;
+        public Unity.Cinemachine.CinemachineVirtualCamera Empty;
+        public Unity.Cinemachine.CinemachineVirtualCamera NotEmpty;
 
         public int ActivePriority;
         public int InactivePriority;
 
         private void OnEnable()
         {
-            _group = GetComponent<ICinemachineTargetGroup>();
+            _group = GetComponent<Unity.Cinemachine.ICinemachineTargetGroup>();
         }
 
         // Update is called once per frame

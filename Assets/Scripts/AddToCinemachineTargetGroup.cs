@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using UnityEngine;
 
 namespace Assets.Scripts
@@ -11,7 +11,7 @@ namespace Assets.Scripts
         [SerializeField] public float Weight = 1;
         [SerializeField] public float Radius = 100;
 
-        private CinemachineTargetGroup _group;
+        private Unity.Cinemachine.CinemachineTargetGroup _group;
 
         private void OnEnable()
         {
@@ -23,7 +23,7 @@ namespace Assets.Scripts
             if (!tgt)
                 return;
 
-            _group = tgt.GetComponent<CinemachineTargetGroup>();
+            _group = tgt.GetComponent<Unity.Cinemachine.CinemachineTargetGroup>();
             if (_group && _group.FindMember(transform) == -1)
                 _group.AddMember(transform, Weight, Radius);
         }

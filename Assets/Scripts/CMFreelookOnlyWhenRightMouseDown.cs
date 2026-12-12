@@ -1,4 +1,4 @@
-﻿using Cinemachine;
+﻿
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -8,7 +8,7 @@ namespace Assets.Scripts
     /// Provide input data to cinemachine only when the right mouse button is pressed
     /// </summary>
     public class CMFreelookOnlyWhenRightMouseDown
-        : MonoBehaviour, AxisState.IInputAxisProvider
+        : MonoBehaviour, Unity.Cinemachine.AxisState.IInputAxisProvider
     {
         public Vector2 Deadband = new(3, 4);
         private float2 _deadbandAccumulator;

@@ -1,5 +1,5 @@
 using Assets.Scripts.Curves;
-using Cinemachine;
+
 using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
@@ -19,7 +19,7 @@ namespace Assets.Scripts
         private GameObject _ship;
         private GameObject _hulk;
 
-        private CinemachineVirtualCamera _vcam;
+        private Unity.Cinemachine.CinemachineVirtualCamera _vcam;
         private FuelLitersCurve _fuel;
 
         private bool _isHulk;
@@ -34,7 +34,7 @@ namespace Assets.Scripts
         public void SetShipGameObject([NotNull] GameObject ship)
         {
             _ship = ship;
-            _vcam = ship.GetComponentInChildren<CinemachineVirtualCamera>();
+            _vcam = ship.GetComponentInChildren<Unity.Cinemachine.CinemachineVirtualCamera>();
 
             _fuel = ship.GetComponent<FuelLitersCurve>();
 

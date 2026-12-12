@@ -1,7 +1,7 @@
 using System;
-using Cinemachine;
+
 using UnityEngine;
-using static Cinemachine.AxisState;
+using static Unity.Cinemachine.AxisState;
 
 namespace Assets.Scripts
 {
@@ -17,14 +17,14 @@ namespace Assets.Scripts
 
         [SerializeField] public bool InvertY = true;
 
-        private CinemachineOrbitalTransposer _vcam;
+        private Unity.Cinemachine.CinemachineOrbitalTransposer _vcam;
         private float _y;
         private float _scroll;
         private IInputAxisProvider _inputs;
 
         private void Start()
         {
-            _vcam = GetComponent<CinemachineVirtualCamera>().GetCinemachineComponent<CinemachineOrbitalTransposer>();
+            _vcam = GetComponent<Unity.Cinemachine.CinemachineVirtualCamera>().GetCinemachineComponent<Unity.Cinemachine.CinemachineOrbitalTransposer>();
             _inputs = GetComponent<IInputAxisProvider>();
             _scroll = -40;
             _y = 10;

@@ -1,5 +1,5 @@
 ﻿using System;
-using Cinemachine;
+
 using UnityEngine;
 
 namespace Assets.Scripts
@@ -7,25 +7,25 @@ namespace Assets.Scripts
     public class CMCameraDistanceFromScrollWheel
         : MonoBehaviour
     {
-        [SerializeField] public CinemachineVirtualCamera VCam;
-        [AxisStateProperty] public AxisState Axis = new AxisState(0, 1, false, true, 50f, 0, 0, "Mouse ScrollWheel", false)
+        [SerializeField] public Unity.Cinemachine.CinemachineVirtualCamera VCam;
+        [SerializeField] public Unity.Cinemachine.AxisState Axis = new Unity.Cinemachine.AxisState(0, 1, false, true, 50f, 0, 0, "Mouse ScrollWheel", false)
         {
-            m_SpeedMode = AxisState.SpeedMode.InputValueGain
+            m_SpeedMode = Unity.Cinemachine.AxisState.SpeedMode.InputValueGain
         };
         [SerializeField] public AnimationCurve DistanceCurve = new AnimationCurve(new Keyframe(0, 0), new Keyframe(1, 1));
 
-        [NonSerialized] private CinemachineTransposer _transposer;
-        [NonSerialized] private CinemachineFramingTransposer _framingTransposer;
+        [NonSerialized] private Unity.Cinemachine.CinemachineTransposer _transposer;
+        [NonSerialized] private Unity.Cinemachine.CinemachineFramingTransposer _framingTransposer;
         [NonSerialized] private float _minDistance;
         [NonSerialized] private float _distanceRange;
 
         public void OnEnable()
         {
             if (VCam == null)
-                VCam = GetComponent<CinemachineVirtualCamera>();
+                VCam = GetComponent<Unity.Cinemachine.CinemachineVirtualCamera>();
 
-            _transposer = VCam.GetCinemachineComponent<CinemachineTransposer>();
-            _framingTransposer = VCam.GetCinemachineComponent<CinemachineFramingTransposer>();
+            _transposer = VCam.GetCinemachineComponent<Unity.Cinemachine.CinemachineTransposer>();
+            _framingTransposer = VCam.GetCinemachineComponent<Unity.Cinemachine.CinemachineFramingTransposer>();
         }
 
         public void Update()
