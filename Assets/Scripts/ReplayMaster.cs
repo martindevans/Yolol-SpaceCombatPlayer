@@ -294,6 +294,10 @@ namespace Assets.Scripts
                             // Do nothing. In the future we could load this and show relatime graphs
                             break;
 
+                        case "RadioReceivedEvent":
+                            // Do nothing. In the future we could load this and show radio traffic somehow
+                            break;
+
                         case "MissileLauncherLaunch":
                             var launch = new GameObject(type + ":" + timestamp).AddComponent<MissileLauncherLaunch>();
                             launch.Load(timestamp, @event);
