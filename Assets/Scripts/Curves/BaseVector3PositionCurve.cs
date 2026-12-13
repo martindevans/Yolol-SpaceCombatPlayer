@@ -41,6 +41,13 @@ namespace Assets.Scripts.Curves
                     throw new ArgumentException($"Curve `{curve["Name"].Value<string>()}` has type `{type}` expected `Vector3` or `BVector3`");
             }
 
+            if (CurveX.length == 0 || CurveY.length == 0 || CurveZ.length == 0)
+            {
+                var curveName = curve["Name"].Value<string>();
+                Debug.LogError($"Zero length curve: {curveName}");
+                return;
+            }
+
             FirstKeyTime = Math.Min(Math.Min(CurveX.keys[0].time, CurveY.keys[0].time), CurveZ.keys[0].time);
             LastKeyTime = Math.Max(Math.Max(CurveX.keys.Last().time, CurveY.keys.Last().time), CurveZ.keys.Last().time);
             FirstKeyValue = new Vector3(CurveX.Evaluate(FirstKeyTime), CurveY.Evaluate(FirstKeyTime), CurveZ.Evaluate(FirstKeyTime));
